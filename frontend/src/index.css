@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ========================================
+   MorphIQ — Global Design System
+   ======================================== */
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+
+  /* Backgrounds */
+  --background: #0c1117;
+  --sidebar: #10161d;
+  --surface: #151c24;
+  --surface-elevated: #1a222c;
+  --surface-hover: #202a35;
+
+  /* Borders */
+  --border: #27313c;
+  --border-hover: #3d4a58;
+
+  /* Typography */
+  --text-primary: #e6edf3;
+  --text-secondary: #a0aab6;
+  --text-muted: #8b949e;
+
+  /* Brand */
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+  --accent-light: #5eead4;
+  --accent-muted: rgba(20, 184, 166, 0.10);
+
+  /* Semantic colors */
+  --success: #22c55e;
+  --success-muted: rgba(34, 197, 94, 0.10);
+
+  --danger: #ef4444;
+  --danger-muted: rgba(239, 68, 68, 0.10);
+
+  --warning: #f59e0b;
+  --warning-muted: rgba(245, 158, 11, 0.10);
+
+  --info: #3b82f6;
+  --info-muted: rgba(59, 130, 246, 0.10);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Global appearance */
+  color: var(--text-primary);
+  background: var(--background);
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+}
+
+
+/* Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+
+/* Form controls */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input,
+select,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* Text selection */
+
+::selection {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34414d;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #526171;
+}
+
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

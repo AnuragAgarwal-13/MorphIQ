@@ -1,0 +1,67 @@
+[GENERAL_OVERVIEW]
+How is the whole IT estate doing
+Bring up my central dashboard
+Summarize system health at a glance
+Give an overview of operations this morning
+Show the big picture across all services
+Overall platform metrics
+[INCIDENT_ANALYSIS]
+What triggered the latest outage
+Which incidents are awaiting a fix
+Are any critical incidents still active
+Break down causes of service disruption
+How long did our outages last
+Production is unavailable again
+[INFRASTRUCTURE_MONITORING]
+How much RAM are our machines using
+Compare CPU between hosts
+List servers with poor latency
+Which machines are running out of disk
+How many online servers do we have
+Plot server availability for the last week
+[TICKET_ANALYSIS]
+Who handles unresolved requests
+List tickets waiting on an engineer
+Summarize the help desk queues
+Show me yesterday's ticket volume
+Organize tickets by assigned group
+Pending items at the service desk
+[SECURITY_ANALYSIS]
+Is anyone having suspicious authentication errors
+Bring up recent policy violations
+Show risky access attempts
+Which login events failed
+Are there new malware warnings
+Summarize security risks
+[SLA_ANALYSIS]
+Did our team reach its SLA
+Count cases that went over the deadline
+Review compliance for resolved tickets
+How many breached their service level agreement
+Which SLA goals need attention
+Compare teams on missed targets
+[ASSET_MANAGEMENT]
+List devices outside warranty
+Show laptops with expiring cover
+Inventory count per office
+Which assets belong to the cloud team
+Find software that needs renewal
+Group equipment by owner
+[REPORT_GENERATION]
+Send my report to a spreadsheet
+Create a downloadable CSV
+Export this month's tickets
+I need a detailed report of operations
+Download service data as csv
+Get me the incident report for last week
+[UNSUPPORTED]
+hello
+What is the weather
+Order lunch
+tell me a joke
+Help me
+Do something
+Book a flight
+Calculate a mortgage
+xyzabc
+I am confused

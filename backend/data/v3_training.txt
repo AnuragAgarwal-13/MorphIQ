@@ -1,0 +1,240 @@
+[GENERAL_OVERVIEW]
+Show IT operations overview
+Open the operations dashboard
+Overall system health
+General overview
+IT operations summary
+Daily operational highlights
+What is happening across IT
+How are our services doing
+Show me the main dashboard
+Summarize the entire environment
+All key performance indicators
+Company wide service health
+Overview of all systems
+Service health summary
+IT at a glance
+Operations snapshot
+Display overall performance
+Give me general metrics
+Summarize the state of IT
+Operations control panel
+High level health indicators
+Quick status update
+Consolidated IT metrics
+Are all systems running
+General IT workspace
+How healthy is our environment
+Show IT operations
+[INCIDENT_ANALYSIS]
+Investigate critical incidents
+Show open incidents
+Investigate major service disruptions
+Why is the site down
+Current outages
+Find root causes of incidents
+Critical issues in production
+High severity incidents
+Unresolved incidents by service
+Analyze downtime
+Outage root cause analysis
+Find failed deployments
+Show incident history
+Incident trends
+Mean time to restore service
+Incident resolution times
+System outages by severity
+Production down
+List ongoing incidents
+Summarize outages by service
+Critical service failures
+Check service interruptions
+Investigate service degradation
+Which services are affected
+Incident severity breakdown
+Prioritize production incidents
+System failures and causes
+Major incident response
+Review unresolved critical incidents
+Why did production go down
+Investigate production server downtime and show unresolved critical incidents
+[INFRASTRUCTURE_MONITORING]
+Check server performance
+Show server health
+Track CPU usage
+Memory utilization by site
+Disk usage and storage capacity
+Monitor network latency
+Which servers are offline
+Show online hosts
+Infrastructure monitoring
+Check RAM and CPU
+Server resource utilization
+Show my slowest servers
+Machine performance
+CPU load on hosts
+Server uptime
+System performance metrics
+Network performance
+Check server availability
+Review disk space
+View resource usage
+Which hosts are down
+Show all servers
+Review infrastructure metrics
+Monitor server load
+Memory usage
+Average latency
+Network response latency
+Check server status
+High CPU and memory
+Slow hosts
+Server utilization trend
+[TICKET_ANALYSIS]
+Show pending tickets
+List pending support tickets
+Open support requests
+Show me the service desk
+Who is assigned to my ticket
+Help desk backlog
+Group tickets by category
+Check the support queue
+Assigned tickets by engineer
+Unresolved ticket backlog
+Analyze ticket resolution time
+Check open tickets
+How many tickets were resolved
+Ticket workload per team
+Support engineer workload
+Inspect unresolved user requests
+Service requests waiting for help
+Analyze support ticket categories
+Tickets still in the queue
+Review helpdesk performance
+Which team has the most open tickets
+Service desk performance
+List user issues
+How many support requests are pending
+Ticket status breakdown
+Support response and resolution times
+Check engineer assignments
+Assignees for help desk requests
+[SECURITY_ANALYSIS]
+Find suspicious logins
+Investigate suspicious login attempts
+Security alerts
+Review high risk alerts
+Identify unauthorized access
+Login failures
+Detect security threats
+Suspicious activity
+Malware alerts
+Failed logins by server
+Analyze authentication failures
+Check policy violations
+What are the high severity security events
+Show denied access
+Check security monitoring
+Review risky login activity
+Investigate unusual sign ins
+Show security incidents
+Review recent security breaches
+Analyze security alerts
+Suspicious network activity
+Show critical threats
+Which hosts have malware alerts
+Failed authentication attempts
+Check risk scores
+Login events
+Account access denied
+High risk activity on servers
+[SLA_ANALYSIS]
+Analyze SLA breaches
+Check SLA compliance
+Service level agreements
+List violated resolution targets
+SLA performance
+Which teams missed deadlines
+Show breached tickets
+Compare support team performance
+Track service levels
+Show SLA violations
+Measure compliance by team
+Response time targets
+Overdue tickets by team
+SLA compliance trend
+SLA breaches by support group
+Review missed response targets
+Which requests exceeded their SLA
+SLA performance by engineer
+Check ticket resolution targets
+Check service level violations
+SLA metrics
+Team performance
+Team compliance
+List requests past their deadline
+Resolution compliance rate
+How many SLA targets were missed
+Check service level performance
+[ASSET_MANAGEMENT]
+Show IT asset inventory
+Manage hardware and software
+Which licenses expire soon
+Review warranties
+Asset coverage expiry
+List laptops
+Show all IT assets
+Equipment under maintenance
+Software license renewals
+Inventory by location
+View asset lifecycle
+Hardware register
+What devices need maintenance
+Expiring software licenses
+Equipment inventory by site
+Check server warranties
+Devices by owner
+Assets in standby
+Show expired coverage
+List routers and switches
+Check coverage renewals
+IT asset management
+Which contracts expire next month
+Software inventory
+Asset health
+Upcoming maintenance
+Show hardware by type
+[REPORT_GENERATION]
+Generate an IT report
+Export CSV
+Download a report
+Generate a weekly operations report
+Export incident report
+Download the ticket report
+Prepare an SLA compliance report
+Export the asset inventory
+Generate security report
+Create a server report
+Export tickets to CSV
+Download data
+Build a report
+Create a monthly report
+Download a spreadsheet
+Generate incident report
+Export SLA report
+Generate a service desk report
+Export CSV for servers
+Download alerts as CSV
+Get me a CSV file
+Export operations summary
+Generate a report
+Export full data
+Report generation
+Download report for incidents
+Generate infrastructure report
+Download a CSV of tickets
+Export security alerts
+Export inventory to CSV
+Create a report of SLA breaches
+Generate a performance report
+Generate an IT operations report

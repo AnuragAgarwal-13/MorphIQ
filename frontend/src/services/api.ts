@@ -3,7 +3,6 @@ import axios from "axios";
 import type {
   WorkspaceRequest,
   WorkspaceResponse,
-  OverviewMetrics,
 } from "../types/workspace";
 
 
@@ -34,24 +33,13 @@ export async function generateWorkspace(
 }
 
 
-export async function getOverview():
-  Promise<OverviewMetrics> {
-
-  const response =
-    await api.get<OverviewMetrics>(
-      "/analytics/overview"
-    );
-
-  return response.data;
-}
-
-
 export async function getAnalytics<T = unknown>(
-  source: string
+  source: string,
+  params: Record<string, string | number> = {}
 ): Promise<T> {
 
   const response = await api.get<T>(
-    `/analytics/${source}`
+    `/analytics/${source}`, { params }
   );
 
   return response.data;

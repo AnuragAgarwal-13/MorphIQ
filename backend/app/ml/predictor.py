@@ -1,118 +1,42 @@
-from pathlib import Path
+"""Predict using an exported scikit-learn linear model without loading pickles."""
+import json
+import math
 from functools import lru_cache
+from pathlib import Path
+from app.ml.features import features
 
-import joblib
-
-
-BASE_DIR = Path(__file__).resolve().parents[2]
-
-MODEL_PATH = (
-    BASE_DIR
-    / "artifacts"
-    / "v2"
-    / "intent_model.joblib"
-)
-
-CONFIDENCE_THRESHOLD = 0.60
-MARGIN_THRESHOLD = 0.15
+MODEL_PATH = Path(__file__).resolve().parents[2] / "artifacts" / "it_v3" / "model.json"
 
 
 @lru_cache(maxsize=1)
 def load_model():
+    return json.loads(MODEL_PATH.read_text(encoding="utf-8"))
 
-    if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            "Trained intent model not found. "
-            "Run the training script first."
-        )
 
-    return joblib.load(MODEL_PATH)
+def probabilities(text, model):
+    logits = model["intercept"].copy()
+    for name, counts in features(text).items():
+        group = model[name]
+        known = [(group["vocab"][key], count) for key, count in counts.items() if key in group["vocab"]]
+        values = [(i, (1 + math.log(count)) * group["idf"][i]) for i, count in known]
+        norm = math.sqrt(sum(x*x for _, x in values)) or 1
+        for k, row in enumerate(group["coef"]):
+            logits[k] += group["weight"] * sum(row[i]*x for i, x in values) / norm
+    peak = max(logits)
+    raw = [math.exp(x-peak) for x in logits]
+    return [v / sum(raw) for v in raw]
 
 
 def predict_intent(user_input: str):
-
-    user_input = user_input.strip()
-
-    if not user_input:
-        raise ValueError("User input cannot be empty")
-
+    text = user_input.strip()
+    if len(text) < 3 or len(text) > 500:
+        raise ValueError("Enter an objective of 3 to 500 characters.")
     model = load_model()
-
-    probabilities = model.predict_proba(
-        [user_input]
-    )[0]
-
-    classes = model.classes_
-
-    ranked_predictions = sorted(
-        zip(classes, probabilities),
-        key=lambda item: item[1],
-        reverse=True
-    )
-
-    predicted_intent = str(
-        ranked_predictions[0][0]
-    )
-
-    confidence = float(
-        ranked_predictions[0][1]
-    )
-
-    second_confidence = float(
-        ranked_predictions[1][1]
-    )
-
-    margin = confidence - second_confidence
-
-    requires_clarification = (
-        confidence < CONFIDENCE_THRESHOLD
-        or margin < MARGIN_THRESHOLD
-    )
-
+    ranked = sorted(zip(model["classes"], probabilities(text, model)), key=lambda pair: -pair[1])
+    label, score = ranked[0]
+    uncertain = score < model["threshold"] or score - ranked[1][1] < model["margin"]
     return {
-        "input": user_input,
-
-        "predicted_intent": predicted_intent,
-
-        "confidence": round(confidence, 4),
-
-        "requires_clarification":
-            requires_clarification,
-
-        "alternatives": [
-            {
-                "intent": str(intent),
-                "confidence": round(float(score), 4)
-            }
-            for intent, score
-            in ranked_predictions[:3]
-        ],
-
-        "model_version": "v2"
+        "input": text, "predicted_intent": label, "confidence": round(score, 4),
+        "requires_clarification": uncertain, "model_version": model["version"],
+        "alternatives": [{"intent": name, "confidence": round(p, 4)} for name, p in ranked[:3]]
     }
-
-
-if __name__ == "__main__":
-
-    examples = [
-        "Why are payments failing today?",
-        "Show monthly revenue growth",
-        "Find suspicious transactions",
-        "Who are our top customers?",
-        "Prepare a financial report",
-        "Show my dashboard",
-        "What is the weather today?"
-    ]
-
-    for example in examples:
-
-        result = predict_intent(example)
-
-        print("\nInput:", example)
-        print("Intent:", result["predicted_intent"])
-        print("Confidence:", result["confidence"])
-
-        print(
-            "Clarification:",
-            result["requires_clarification"]
-        )

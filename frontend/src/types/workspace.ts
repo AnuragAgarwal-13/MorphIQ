@@ -1,9 +1,11 @@
 export type Intent =
   | "GENERAL_OVERVIEW"
-  | "PAYMENT_FAILURE"
-  | "REVENUE_ANALYSIS"
-  | "RISK_ANALYSIS"
-  | "CUSTOMER_ANALYSIS"
+  | "INCIDENT_ANALYSIS"
+  | "INFRASTRUCTURE_MONITORING"
+  | "TICKET_ANALYSIS"
+  | "SECURITY_ANALYSIS"
+  | "SLA_ANALYSIS"
+  | "ASSET_MANAGEMENT"
   | "REPORT_GENERATION";
 
 export type DeviceType =
@@ -40,6 +42,7 @@ export interface UIComponent {
 
   data_source: string;
   size: string;
+  preference_weight: number;
   score: number;
   position: number;
   column_span: number;
@@ -79,14 +82,7 @@ export interface WorkspaceResponse {
   history_id?: number;
   prediction: Prediction;
   resolved_intent?: Intent;
+  selection_source?: "manual" | "model";
   layout: WorkspaceLayout | null;
 }
 
-export interface OverviewMetrics {
-  total_transactions: number;
-  total_revenue: number;
-  failed_transactions: number;
-  pending_transactions: number;
-  high_risk_transactions: number;
-  total_customers: number;
-}

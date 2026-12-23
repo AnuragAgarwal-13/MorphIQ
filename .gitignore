@@ -32,3 +32,6 @@ Thumbs.db
 htmlcov/
 # Accidental root-level frontend files
 /src/
+.venv*/
+*.sqlite3*
+.morphiq/

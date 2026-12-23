@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import get_db
+from app.core.config import DEMO_USER
 
 from app.schemas.feedback import (
     FeedbackRequest,
@@ -24,24 +25,22 @@ router = APIRouter(
 )
 
 
-DEFAULT_USER_KEY = "demo_user"
-
-
 @router.post(
     "/submit",
-    response_model=FeedbackResponse
+    response_model=FeedbackResponse,
+    responses={400: {"description": "Invalid component, missing workspace or duplicate vote."}},
 )
 def submit_feedback(
     request: FeedbackRequest,
     db: Session = Depends(get_db)
 ):
 
+    """Generate a workspace first. Replace the example ID and component with values from its response."""
     try:
-
         return save_feedback(
             db=db,
             request=request,
-            user_key=DEFAULT_USER_KEY
+            user_key=DEMO_USER
         )
 
     except ValueError as error:
@@ -71,11 +70,11 @@ def get_preferences(
 
         weights = get_component_weights(
             db=db,
-            user_key=DEFAULT_USER_KEY
+            user_key=DEMO_USER
         )
 
         return {
-            "user_key": DEFAULT_USER_KEY,
+            "user_key": DEMO_USER,
             "component_weights": weights
         }
 
@@ -99,7 +98,7 @@ def reset_preferences(
 
         return reset_component_weights(
             db=db,
-            user_key=DEFAULT_USER_KEY
+            user_key=DEMO_USER
         )
 
     except ValueError as error:

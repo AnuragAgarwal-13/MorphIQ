@@ -1,494 +1,72 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
+import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { DataTable, Export } from '../components/DataTable'
+import { Metrics, Ranking, Trend } from '../components/Visuals'
+import { getAnalytics } from '../services/api'
+import { useWorkspace } from '../stores/workspaceStore'
+import type { UIComponent } from '../types/workspace'
+import type { DataRow } from '../utils/format'
 
-import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from "recharts";
+type Result = DataRow | DataRow[]
+const requests = new Map<string, Promise<Result>>()
 
-import { getAnalytics } from "../services/api";
-
-import type { UIComponent } from "../types/workspace";
-
-
-type DataRow = Record<string, unknown>;
-
-interface Props {
-  component: UIComponent;
-  refreshKey?: number;
-}
-
-interface AnalyticsResult {
-  key: string;
-  data: DataRow | DataRow[] | null;
-  error: string;
-}
-
-
-// Format data values
-
-function formatValue(value: unknown): string {
-
-  if (value === null || value === undefined) {
-    return "—";
-  }
-
-  if (typeof value === "number") {
-    return value.toLocaleString("en-IN", {
-      maximumFractionDigits: 2,
-    });
-  }
-
-  return String(value);
-}
-
-
-// Format column labels
-
-function formatLabel(value: string): string {
-
-  return value
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-
-// Dynamic component renderer
-
-export default function ComponentRenderer({
-  component,
-  refreshKey = 0,
-}: Props) {
-
-  const requestKey =
-    `${component.data_source}:${refreshKey}`;
-
-  const [result, setResult] =
-    useState<AnalyticsResult | null>(null);
-
-
-  // Derive loading, data and error states
-
-  const loading = result?.key !== requestKey;
-
-  const data = loading ? null : result?.data;
-
-  const error = loading
-    ? ""
-    : result?.error ?? "";
-
-
-  // Fetch analytics from FastAPI
-
+function CardData({ item, query }: { item: UIComponent; query: string }) {
+  const [result, setResult] = useState<Result | 'failed'>()
+  const threshold = useWorkspace(s => s.threshold)
+  const source = item.data_source
   useEffect(() => {
-
-    let active = true;
-
-    getAnalytics<DataRow | DataRow[]>(
-      component.data_source
-    )
-
-      .then((response) => {
-
-        if (active) {
-
-          setResult({
-            key: requestKey,
-            data: response,
-            error: "",
-          });
-
-        }
-      })
-
-      .catch(() => {
-
-        if (active) {
-
-          setResult({
-            key: requestKey,
-            data: null,
-            error: "Unable to load component data.",
-          });
-
-        }
-      });
-
-
-    return () => {
-      active = false;
-    };
-
-  }, [component.data_source, requestKey]);
-
-
-  // Loading state
-
-  if (loading) {
-    return (
-      <p className="component-loading">
-        Loading analytics...
-      </p>
-    );
-  }
-
-
-  // Error state
-
-  if (error) {
-    return (
-      <p className="component-error">
-        {error}
-      </p>
-    );
-  }
-
-
-  // Empty state
-
-  if (!data) {
-    return <p>No data available.</p>;
-  }
-
-
-  // ==============================
-  // KPI METRICS
-  // ==============================
-
-  if (
-    component.type === "metrics" &&
-    !Array.isArray(data)
-  ) {
-
-    return (
-
-      <div className="metrics-grid">
-
-        {Object.entries(data).map(([key, value]) => (
-
-          <div className="metric-card" key={key}>
-
-            <span>
-              {formatLabel(key)}
-            </span>
-
-            <strong>
-
-              {key === "total_revenue"
-                ? `₹${Number(value).toLocaleString(
-                    "en-IN",
-                    {
-                      maximumFractionDigits: 2,
-                    }
-                  )}`
-                : formatValue(value)}
-
-            </strong>
-
-          </div>
-
-        ))}
-
-      </div>
-
-    );
-  }
-
-
-  const rows = Array.isArray(data) ? data : [];
-
-
-  // Handle empty analytics datasets
-
-  if (!rows.length) {
-    return <p>No records found.</p>;
-  }
-
-
-  // ==============================
-  // REVENUE LINE CHART
-  // ==============================
-
-  if (component.type === "line_chart") {
-
-    return (
-
-      <ResponsiveContainer
-        width="100%"
-        height={300}
-      >
-
-        <LineChart data={rows}>
-
-          <CartesianGrid
-            strokeDasharray="3 3"
-            stroke="#263449"
-          />
-
-          <XAxis
-            dataKey="date"
-            stroke="#94a3b8"
-            tick={{ fontSize: 11 }}
-          />
-
-          <YAxis stroke="#94a3b8" />
-
-          <Tooltip
-            contentStyle={{
-              background: "#111827",
-              border: "1px solid #334155",
-              borderRadius: 8,
-              color: "#ffffff",
-            }}
-          />
-
-          <Line
-            type="monotone"
-            dataKey="revenue"
-            stroke="#818cf8"
-            strokeWidth={3}
-            dot={false}
-          />
-
-        </LineChart>
-
-      </ResponsiveContainer>
-
-    );
-  }
-
-
-  // ==============================
-  // BAR CHARTS
-  // ==============================
-
-  if (component.type === "bar_chart") {
-
-    const isCustomerChart =
-      component.data_source === "customers";
-
-    return (
-
-      <ResponsiveContainer
-        width="100%"
-        height={300}
-      >
-
-        <BarChart data={rows}>
-
-          <CartesianGrid
-            strokeDasharray="3 3"
-            stroke="#263449"
-          />
-
-          <XAxis
-
-            dataKey={
-              isCustomerChart
-                ? "customer_name"
-                : "error_code"
-            }
-
-            stroke="#94a3b8"
-            tick={{ fontSize: 10 }}
-            interval={0}
-            angle={-25}
-            textAnchor="end"
-            height={90}
-          />
-
-          <YAxis stroke="#94a3b8" />
-
-          <Tooltip
-            contentStyle={{
-              background: "#111827",
-              border: "1px solid #334155",
-              borderRadius: 8,
-              color: "#ffffff",
-            }}
-          />
-
-          <Bar
-
-            dataKey={
-              isCustomerChart
-                ? "total_spending"
-                : "failure_count"
-            }
-
-            fill="#818cf8"
-            radius={[6, 6, 0, 0]}
-          />
-
-        </BarChart>
-
-      </ResponsiveContainer>
-
-    );
-  }
-
-
-  // ==============================
-  // REPORT GENERATION
-  // ==============================
-
-  if (component.type === "report") {
-
-    function exportCSV() {
-
-      if (!rows.length) return;
-
-      const headers = Object.keys(rows[0]);
-
-
-      // Escape CSV values safely
-
-      const escapeCell = (value: unknown) => {
-
-        let cell = String(value ?? "");
-
-        // Prevent spreadsheet formula injection
-
-        if (/^[=+\-@\t\r\n]/.test(cell)) {
-          cell = "'" + cell;
-        }
-
-        return `"${cell.replaceAll('"', '""')}"`;
-      };
-
-
-      const csv = [
-
-        headers
-          .map(escapeCell)
-          .join(","),
-
-        ...rows.map((row) =>
-          headers
-            .map((header) =>
-              escapeCell(row[header])
-            )
-            .join(",")
-        ),
-
-      ].join("\n");
-
-
-      const blob = new Blob([csv], {
-        type: "text/csv;charset=utf-8;",
-      });
-
-      const url = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-
-      link.href = url;
-
-      link.download = "morphiq-report.csv";
-
-      document.body.appendChild(link);
-
-      link.click();
-
-      link.remove();
-
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-      }, 1000);
-
+    let active = true
+    // Several cards can share one request, including the table and its CSV export.
+    const key = source + query
+    let request = requests.get(key)
+    if (!request) {
+      request = getAnalytics<Result>(source, JSON.parse(query)).finally(() => requests.delete(key))
+      requests.set(key, request)
     }
+    request.then(data => { if (active) setResult(data) },
+      () => { if (active) setResult('failed') })
+    return () => { active = false }
+  }, [source, query])
 
-
-    return (
-
-      <div className="report-panel">
-
-        <h3>Financial Report</h3>
-
-        <p>
-          {rows.length} available records ready
-          for export.
-        </p>
-
-        <button
-          onClick={exportCSV}
-          disabled={!rows.length}
-          className="primary-button"
-        >
-          Download CSV
-        </button>
-
-      </div>
-
-    );
+  if (!result) return <p role="status" className="placeholder">Loading data…</p>
+  if (result === 'failed') return <p role="alert" className="placeholder">Couldn’t load this data. Check the API and refresh.</p>
+  if (!Array.isArray(result)) return <Metrics data={result} threshold={threshold} />
+  if (!result.length) return <p className="placeholder">No matching records. Try a wider date range or a lower alert threshold.</p>
+  switch (item.type) {
+    case 'line_chart': return <Trend rows={result} title={item.title} />
+    case 'bar_chart': return <Ranking rows={result} alternate={['services', 'resources', 'locations', 'causes', 'queues'].includes(source)} />
+    case 'report': return <Export />
+    default: return <DataTable rows={result} title={item.title} />
   }
+}
 
-
-  // ==============================
-  // DYNAMIC DATA TABLES
-  // ==============================
-
-  const columns = Object.keys(rows[0]);
-
-
-  return (
-
-    <div className="table-container">
-
-      <table className="analytics-table">
-
-        <thead>
-
-          <tr>
-
-            {columns.map((column) => (
-
-              <th key={column}>
-                {formatLabel(column)}
-              </th>
-
-            ))}
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {rows.slice(0, 15).map((row, index) => (
-
-            <tr key={String(row.id ?? index)}>
-
-              {columns.map((column) => (
-
-                <td key={column}>
-                  {formatValue(row[column])}
-                </td>
-
-              ))}
-
-            </tr>
-
-          ))}
-
-        </tbody>
-
-      </table>
-
-      <p className="table-footer">
-
-        Showing {Math.min(rows.length, 15)} of{" "}
-        {rows.length} available records
-
-      </p>
-
-    </div>
-
-  );
+export function ComponentRenderer({ item }: { item: UIComponent }) {
+  const { busy, feedback, threshold, period, days, dataset, revision } = useWorkspace()
+  const params: Record<string, string | number> = {}
+  if (days) params.days = days
+  if (['high_risk', 'alert_metrics'].includes(item.data_source)) params.threshold = threshold
+  if (item.type === 'line_chart') params.period = period
+  if (item.data_source === 'report') params.dataset = dataset
+  const query = JSON.stringify(params)
+  return <section tabIndex={-1} id={item.id} className={'panel data-card ' + item.priority + (item.column_span === 6 ? ' half' : '')}>
+    <header className="row">
+      <h3>{item.title}</h3>
+      <div className="row votes">
+        <span>{item.score}% relevance</span>
+        {item.preference_weight !== 0 && <b>{item.preference_weight > 0 ? '+' : ''}{item.preference_weight}</b>}
+        {(['LIKE', 'DISLIKE'] as const).map(kind => {
+          const up = kind === 'LIKE'
+          const caption = (up ? 'Prioritize ' : 'Deprioritize ') + item.title
+          return <button key={kind} title={caption} aria-label={caption}
+            disabled={busy || (up ? item.preference_weight >= 20 : item.preference_weight <= -20)}
+            onClick={() => feedback({ id: item.id, title: item.title, kind })}>
+            {up ? <ThumbsUp /> : <ThumbsDown />}
+          </button>
+        })}
+      </div>
+    </header>
+    {item.type === 'table' && !['report', 'coverage', 'inventory', 'host_health', 'team_performance'].includes(item.data_source)
+      && <p className="caption">Showing up to 100 matches. Use Reports for the full dataset.</p>}
+    <CardData item={item} key={query + ':' + revision} query={query} />
+  </section>
 }

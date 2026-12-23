@@ -1,190 +1,45 @@
 from app.services.scoring_engine import score_components
 
-
-WORKSPACE_CONFIG = {
-
-    "GENERAL_OVERVIEW": {
-        "title": "Business Overview",
-        "description": "Monitor overall business performance",
-        "workflow": [
-            "Overview",
-            "Explore Analytics",
-            "Review Transactions"
-        ],
-        "controls": ["date_range", "refresh"]
-    },
-
-    "PAYMENT_FAILURE": {
-        "title": "Payment Investigation",
-        "description": "Investigate payment failures and error patterns",
-        "workflow": [
-            "Failed Payments",
-            "Error Analysis",
-            "Review Transactions"
-        ],
-        "controls": ["date_range", "error_code", "refresh"]
-    },
-
-    "REVENUE_ANALYSIS": {
-        "title": "Revenue Intelligence",
-        "description": "Analyze revenue and financial performance",
-        "workflow": [
-            "Revenue Overview",
-            "Trend Analysis",
-            "Performance Review"
-        ],
-        "controls": ["date_range", "refresh"]
-    },
-
-    "RISK_ANALYSIS": {
-        "title": "Risk Investigation",
-        "description": "Review transactions with elevated risk scores",
-        "workflow": [
-            "Risk Overview",
-            "Flagged Transactions",
-            "Investigation"
-        ],
-        "controls": ["risk_threshold", "refresh"]
-    },
-
-    "CUSTOMER_ANALYSIS": {
-        "title": "Customer Intelligence",
-        "description": "Understand customer spending patterns",
-        "workflow": [
-            "Customer Overview",
-            "Top Customers",
-            "Spending Analysis"
-        ],
-        "controls": ["date_range", "refresh"]
-    },
-
-    "REPORT_GENERATION": {
-        "title": "Financial Report Workspace",
-        "description": "Prepare and export financial reports",
-        "workflow": [
-            "Select Data",
-            "Preview Report",
-            "Export Report"
-        ],
-        "controls": ["date_range", "export", "refresh"]
-    }
-}
+from app.services.component_registry import WORKSPACE_CONFIG, STEP_LABELS
 
 
-def generate_layout(
-    intent: str,
-    device_type: str = "desktop",
-    urgency: str = "normal",
-    preferences: dict | None = None,
-    density: str = "comfortable",
-    font_scale: float = 1.0
-):
-
+def generate_layout(intent: str, device_type: str = "desktop", urgency: str = "normal",
+                    preferences: dict | None = None, density: str = "comfortable", font_scale: float = 1.0):
     if intent not in WORKSPACE_CONFIG:
         raise ValueError("Unsupported workspace intent")
+    title, description = WORKSPACE_CONFIG[intent]
+    ranked = score_components(intent, device_type, urgency, preferences)
+    limit = 3 if urgency == "high" else {"desktop": 6, "tablet": 5, "mobile": 4}[device_type]
+    selected = [entry for entry in ranked if entry["score"] >= 50][:limit] or ranked[:1]
 
-    config = WORKSPACE_CONFIG[intent]
-
-    ranked_components = score_components(
-        intent=intent,
-        device_type=device_type,
-        urgency=urgency,
-        preferences=preferences
-    )
-
-    # Adapt component count to device and urgency
-
-    max_components = {
-        "desktop": 6,
-        "tablet": 5,
-        "mobile": 4
-    }.get(device_type, 6)
-
-    if urgency == "high":
-        max_components = min(max_components, 3)
-
-    # Select only relevant components
-
-    selected = [
-        component
-        for component in ranked_components
-        if component["score"] >= 50
-    ][:max_components]
-
-    if not selected:
-        selected = ranked_components[:1]
-
+    # Only pair adjacent charts. Never reorder components to fill a grid gap.
     components = []
+    i = 0
+    while i < len(selected):
+        pair = (device_type == "desktop" and i + 1 < len(selected)
+                and selected[i]["size"] == selected[i+1]["size"] == "large")
+        for j in range(2 if pair else 1):
+            item = selected[i+j].copy()
+            components.append({**item, "position": i+j+1, "column_span": 6 if pair else 12,
+                               "priority": "primary" if i+j == 0 else "secondary"})
+        i += 2 if pair else 1
 
-    for position, component in enumerate(selected):
-
-        if device_type == "mobile":
-            column_span = 12
-
-        elif component["size"] == "full":
-            column_span = 12
-
-        else:
-            column_span = 6
-
-        components.append({
-            **component,
-            "position": position + 1,
-            "column_span": column_span,
-            "priority": (
-                "primary" if position == 0
-                else "secondary"
-            )
-        })
-
-    # Generate navigation from selected components
-
-    navigation = [
-        {
-            "label": component["title"],
-            "target": component["id"]
-        }
-        for component in components
-    ]
-
-    visible_ids = {
-        component["id"]
-        for component in components
-    }
-
-    hidden_components = [
-        component["id"]
-        for component in ranked_components
-        if component["id"] not in visible_ids
-    ]
-
+    visible = {c["id"] for c in components}
+    controls = ["refresh"]
+    if intent != "ASSET_MANAGEMENT":
+        controls.append("date_range")
+    if "high_risk" in visible or "alert_metrics" in visible:
+        controls.append("risk_threshold")
+    if any(c["type"] == "line_chart" for c in components):
+        controls.append("period")
+    if intent == "REPORT_GENERATION":
+        controls.append("export")
     return {
-        "intent": intent,
-        "title": config["title"],
-        "description": config["description"],
-        "device_type": device_type,
-        "urgency": urgency,
-        "density": (
-            "compact" if urgency == "high"
-            else density
-        ),
-        "font_scale": font_scale,
-        "grid_columns": 12,
-        "components": components,
-        "navigation": navigation,
-        "workflow": config["workflow"],
-        "controls": config["controls"],
-        "hidden_components": hidden_components
+        "intent": intent, "title": title, "description": description,
+        "device_type": device_type, "urgency": urgency,
+        "density": "compact" if urgency == "high" else density, "font_scale": font_scale,
+        "grid_columns": 12, "components": components, "controls": controls,
+        "navigation": [{"label": c["title"], "target": c["id"]} for c in components],
+        "workflow": [STEP_LABELS[c["id"]] for c in components],
+        "hidden_components": [c["id"] for c in ranked if c["id"] not in visible]
     }
-
-
-if __name__ == "__main__":
-
-    import json
-
-    layout = generate_layout(
-        intent="PAYMENT_FAILURE",
-        device_type="desktop"
-    )
-
-    print(json.dumps(layout, indent=4))

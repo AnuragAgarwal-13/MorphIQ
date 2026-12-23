@@ -1,256 +1,97 @@
-# MorphIQ
+# MorphIQ · Adaptive IT Operations
 
-### AI-Powered Intent-Driven Adaptive Workspace
+Anurag Agarwal · WebMorph Challenge
 
-MorphIQ is an intelligent enterprise analytics application that dynamically transforms its user interface based on natural-language objectives, machine learning predictions, device context and task urgency.
+Type an objective such as **Investigate critical incidents**. MorphIQ predicts the task, selects relevant cards and rearranges the workspace to suit the device, urgency and saved preferences. This edition uses 88,750 synthetic IT records, with a snapshot dated 23 December 2026 at noon IST.
 
-Unlike traditional static dashboards, MorphIQ selects, prioritizes and arranges relevant interface components according to the user's intended task.
+## Quick start on Windows
 
-## Project Overview
+1. Extract the entire ZIP into a short writable path such as `C:\Projects`. In VS Code, open the folder containing **start.py**, **backend** and **frontend**.
+2. Use Python 3.11–3.14 and Node.js 22.13 or newer with npm. Python 3.12 and Node.js 24 are the tested combination on Linux. Check with `python --version`, `node --version` and `npm --version`.
+3. Open Terminal → New Terminal → Git Bash. Run the command below from the folder containing this README.
 
-MorphIQ was developed for the WebMorph Challenge to explore intelligent, context-aware and adaptive web interfaces in a financial operations environment.
+```bash
+python start.py
+```
 
-The application combines natural language processing, supervised machine learning, REST APIs, relational databases and dynamic frontend rendering.
+The launcher creates a private virtual environment, installs Python and npm packages, checks the included model, creates a local SQLite database and imports the CSVs. It starts FastAPI and Vite and opens the dashboard. The first installation needs internet access. Keep the terminal open. **Ctrl+C** stops both servers.
 
-## Core Features
+If your system uses the Windows Python launcher, use `py start.py`. No model training, API keys, website URL or manual data import is needed.
 
-- Natural-language intent classification
-- Dynamic workspace generation
-- Context-aware component ranking
-- Adaptive navigation and task-specific workflows
-- Financial analytics dashboards
-- Payment failure investigation
-- Revenue and customer analysis
-- Risk transaction investigation
-- Confidence-based intent clarification
-- Device layout simulation
-- Urgency-based interface adaptation
-- CSV report generation
-- PostgreSQL-backed workspace history
-
-## Technology Stack
-
-| Layer | Technologies |
+| Local service | Address |
 |---|---|
-| Frontend | React.js, TypeScript, Vite |
-| State Management | Zustand |
-| Data Visualization | Recharts |
-| API Communication | Axios |
-| Backend | Python, FastAPI, Pydantic |
-| Database | PostgreSQL, SQLAlchemy, Psycopg |
-| Machine Learning | Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Model Serialization | Joblib |
-| Model Evaluation | Matplotlib |
-| Version Control | Git, GitHub |
+| Dashboard | http://127.0.0.1:5173 |
+| API reference | http://127.0.0.1:8001/docs |
+| Health and active database mode | http://127.0.0.1:8001/health |
 
-## System Architecture
+## Use PostgreSQL
 
-```mermaid
-flowchart TD
-    A[User Objective] --> B[React Frontend]
-    B --> C[FastAPI Backend]
-    C --> D[NLP Intent Classifier]
-    D --> E[Intent and Confidence]
-    E --> F[Component Scoring Engine]
-    F --> G[Dynamic Layout Engine]
-    G --> H[Workspace Configuration]
-    H --> B
-    C <--> I[(PostgreSQL)]
-    B --> J[Dynamic Component Renderer]
-    J --> K[Adaptive Dashboard]
+The launcher uses the dedicated **morphiq_it** database. Your other MorphIQ database and its preferences stay separate. SQLite and PostgreSQL maintain independent data and feedback.
+
+1. Start PostgreSQL. In pgAdmin open the Query Tool for the maintenance database `postgres` with a role permitted to create databases. If the login role `morphiq_user` exists, run this statement once. Skip this step if the dedicated database already exists.
+
+```sql
+CREATE DATABASE morphiq_it OWNER morphiq_user;
 ```
 
-## Supported Intents
+2. From the project folder, run the next command. Defaults are `localhost`, port `5432`, role `morphiq_user`. If prompted, enter that role's password privately. The prompt stores nothing on disk.
 
-| Intent | Workspace |
+```bash
+python start.py --postgres
+```
+
+3. For a different port, login or a terminal without a hidden password prompt, use the following Git Bash commands. Edit the host, port, username and password locally, save and rerun the PostgreSQL command. Keep the database name as `morphiq_it`. The selected role must own the application tables or have permission to create them. Keep the local .env private.
+
+```bash
+cp -n backend/.env.example backend/.env
+code backend/.env
+```
+
+For a fresh PostgreSQL installation without `morphiq_user`, create that login in pgAdmin first or use your own application login as both the database owner and DB_USER. The first successful launch creates the tables and seeds an empty database automatically. Repeat launches retain data and preferences. Open the health link to confirm `database_mode` is `postgres`.
+
+## Try these objectives
+
+| Objective | Workspace |
 |---|---|
-| GENERAL_OVERVIEW | Business Overview |
-| PAYMENT_FAILURE | Payment Investigation |
-| REVENUE_ANALYSIS | Revenue Analytics |
-| RISK_ANALYSIS | Risk Investigation |
-| CUSTOMER_ANALYSIS | Customer Analytics |
-| REPORT_GENERATION | Financial Reporting |
+| Show IT operations overview | Overview |
+| Investigate critical incidents | Incidents |
+| Check server performance | Infrastructure |
+| Show pending tickets | Service desk |
+| Find suspicious logins | Security |
+| Analyze SLA breaches | SLA & performance |
+| Show IT asset inventory | Assets |
+| Generate an SLA compliance report | Reports |
 
-## Example Objectives
+The model classifies the objective into one of eight workspaces. The selected cards show defined SQL metrics. A request for critical incidents, for example, prioritizes unresolved critical cases in a broader incident view. Use the visible controls to refine results. The input supports common time phrases such as “today” and “last 7 days”. Date windows end on the snapshot date. “Today” means the latest simulated day.
 
-- Show my dashboard
-- Investigate failed transactions
-- Show monthly revenue growth
-- Find suspicious transactions
-- Show our top customers
-- Generate a financial report
+- If uncertain, MorphIQ asks you to choose a workspace. You can also select any workspace directly in the sidebar.
+- **Auto** adapts to the viewport. Device buttons simulate a ranking mode. **High priority** limits the layout to three cards.
+- Use thumbs up or down to adjust a component by five points, within ±20. Scores are capped at 100. A vote may leave the order unchanged. Reset preferences clears the stored weights.
+- The Reports workspace previews 100 records and downloads the complete filtered CSV. Assets and the latest host readings are snapshot reports. Incident, ticket, SLA and security reports support date windows.
 
-## Machine Learning
+## Project guide
 
-MorphIQ uses supervised natural language classification to identify user objectives and recommend appropriate workspaces.
+The React and TypeScript client uses Zustand, Axios and Recharts. FastAPI routes the objective through the bundled TF-IDF classifier. The ranking engine scores a catalogue of 35 components. Layout and feedback history persist through SQLAlchemy. PostgreSQL uses psycopg. SQLite uses the Python standard library.
 
-The ML workflow includes:
-
-- Synthetic intent dataset generation
-- Text feature extraction
-- Model training and comparison
-- Intent probability prediction
-- Confidence-based clarification
-- Confusion matrix analysis
-- Model serialization and inference
-
-### Model Evaluation
-
-| Metric | Baseline V1 | Model V2 |
-|---|---:|---:|
-| Test Accuracy | 73.46% | 78.55% |
-| Macro F1-Score | 70.98% | 73.71% |
-
-The dataset contains 3,330 generated examples across six intent categories before preprocessing.
-
-These results are based on the synthetic evaluation dataset. Independent evaluation and improved risk-intent generalization remain areas for further development.
-
-## Database
-
-The PostgreSQL database contains 5,000 synthetic financial transactions representing 500 customers.
-
-Core database tables:
-
-- transactions
-- user_preferences
-- intent_history
-- layout_feedback
-
-The financial dataset is synthetic and does not contain real customer financial information.
-
-## Project Structure
-
-```text
-MorphIQ/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── ml/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── main.py
-│   ├── artifacts/
-│   ├── data/
-│   ├── migrations/
-│   ├── scripts/
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── engine/
-│   │   ├── services/
-│   │   ├── stores/
-│   │   └── types/
-│   ├── package.json
-│   └── .env.example
-├── .gitignore
-└── README.md
-```
-
-## Local Setup
-
-### Prerequisites
-
-- Python
-- Node.js and npm
-- PostgreSQL
-- Git
-
-### Backend Setup
-
-From the project root:
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/Scripts/activate
-python -m pip install -r requirements.txt
-```
-
-The activation command above is for Windows Git Bash.
-
-Create the local environment configuration:
-
-```bash
-cp .env.example .env
-```
-
-Configure PostgreSQL credentials in the local `.env` file. Create the database and application database role with the required permissions.
-
-Initialize the database:
-
-```bash
-python -m scripts.run_migration
-python -m scripts.seed_database
-```
-
-Start the backend:
-
-```bash
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --loop asyncio --http h11
-```
-
-### Frontend Setup
-
-Open another terminal:
-
-```bash
-cd frontend
-npm ci
-cp .env.example .env
-npm run dev -- --port 5173 --strictPort
-```
-
-### Application URLs
-
-| Service | URL |
+| Location | Contents |
 |---|---|
-| Frontend | http://localhost:5173 |
-| Backend | http://127.0.0.1:8001 |
-| Swagger API | http://127.0.0.1:8001/docs |
-| Health Check | http://127.0.0.1:8001/health |
+| `backend/data/operations/` | Eight synthetic CSVs |
+| `backend/data/v3_training.txt` and `v3_challenge.txt` | Training and evaluation examples |
+| `backend/artifacts/it_v3/` | Portable trained model, metrics, predictions and confusion matrix |
+| `backend/app/services/` | Component registry, ranking, layout and feedback |
+| `backend/migrations/` | PostgreSQL and SQLite schema scripts |
+| `backend/scripts/` | CSV generator, importer, migrations and model training |
+| `frontend/src/` | Responsive dashboard, controls and renderers |
+| [Data guide](docs/DATA.md) | Table relationships and metric definitions |
+| [Testing guide](docs/QA.md) | Test commands, validation and model limitations |
 
-## API Endpoints
+This local application shares a single demo identity. Keep it on loopback. It has no user authentication or live server integration. Workspace prompts are recorded locally in intent_history.
 
-| Method | Endpoint |
-|---|---|
-| GET | /health |
-| POST | /api/v1/intent/predict |
-| POST | /api/v1/workspace/generate |
-| GET | /api/v1/analytics/overview |
-| GET | /api/v1/analytics/revenue |
-| GET | /api/v1/analytics/failures |
-| GET | /api/v1/analytics/risk |
-| GET | /api/v1/analytics/customers |
-| GET | /api/v1/analytics/transactions |
+## Troubleshooting
 
-## Current Development Status
-
-The core adaptive workspace MVP is operational.
-
-The feedback storage service and REST API have been implemented, with integration and runtime verification in progress.
-
-### Planned Improvements
-
-- Persistent feedback-driven component personalization
-- Automatic device detection
-- Functional analytical filters
-- Accessibility preferences
-- Improved layout optimization
-- Independent ML evaluation
-- Automated integration testing
-
-## Author
-
-Anurag Agarwal
-
-Computer Science and Engineering
-
-## Project Status
-
-Active development — WebMorph Challenge MVP.
+- **Cannot open start.py** — In Git Bash run `ls`. Open the inner folder containing the script if your extractor created two folders.
+- **Ports 5173 or 8001 are busy** — Stop the previous project with Ctrl+C in its terminal before starting this one.
+- **PostgreSQL connection failed** — Run `python start.py --check-db`. It tests the connection without applying migrations. Confirm the PostgreSQL service, database, role and password. `python start.py` always runs the SQLite demo.
+- **Interrupted install** — Run `python start.py --install` to reinstall dependencies. Add `--postgres` if needed. Use `--setup-only` to prepare without starting servers or `--no-browser` to skip opening a tab.
+- **VS Code import warnings** — After setup choose Python → Select Interpreter → `backend\.venv\Scripts\python.exe`.
+- **Storage** — SQLite lives at `backend/.morphiq/it-demo.sqlite3`. A partially populated dataset stops the import instead of overwriting rows. Back up any local changes before using a fresh folder.

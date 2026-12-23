@@ -1,0 +1,151 @@
+id,hostname,service,site,environment
+1,ops-001,Edge gateway,Pune,Staging
+2,ops-002,Compute,Hyderabad,Staging
+3,ops-003,Service portal,Pune,Prod
+4,ops-004,Directory,Hyderabad,Staging
+5,ops-005,File sync,Pune,Prod
+6,ops-006,Edge gateway,Hyderabad,Prod
+7,ops-007,Compute,Bengaluru,Prod
+8,ops-008,Service portal,Bengaluru,Prod
+9,ops-009,Directory,Bengaluru,Staging
+10,ops-010,File sync,Pune,Staging
+11,ops-011,Edge gateway,Mumbai,Staging
+12,ops-012,Compute,Pune,Prod
+13,ops-013,Service portal,Mumbai,Prod
+14,ops-014,Directory,Pune,Staging
+15,ops-015,File sync,Bengaluru,Staging
+16,ops-016,Edge gateway,Pune,Prod
+17,ops-017,Compute,Mumbai,Staging
+18,ops-018,Service portal,Mumbai,Prod
+19,ops-019,Directory,Mumbai,Prod
+20,ops-020,File sync,Mumbai,Prod
+21,ops-021,Edge gateway,Hyderabad,Prod
+22,ops-022,Compute,Mumbai,Staging
+23,ops-023,Service portal,Bengaluru,Prod
+24,ops-024,Directory,Bengaluru,Prod
+25,ops-025,File sync,Pune,Prod
+26,ops-026,Edge gateway,Bengaluru,Prod
+27,ops-027,Compute,Hyderabad,Prod
+28,ops-028,Service portal,Pune,Prod
+29,ops-029,Directory,Hyderabad,Prod
+30,ops-030,File sync,Pune,Prod
+31,ops-031,Edge gateway,Hyderabad,Prod
+32,ops-032,Compute,Mumbai,Staging
+33,ops-033,Service portal,Pune,Prod
+34,ops-034,Directory,Hyderabad,Staging
+35,ops-035,File sync,Mumbai,Prod
+36,ops-036,Edge gateway,Mumbai,Prod
+37,ops-037,Compute,Mumbai,Prod
+38,ops-038,Service portal,Pune,Prod
+39,ops-039,Directory,Hyderabad,Prod
+40,ops-040,File sync,Mumbai,Prod
+41,ops-041,Edge gateway,Bengaluru,Prod
+42,ops-042,Compute,Hyderabad,Staging
+43,ops-043,Service portal,Pune,Staging
+44,ops-044,Directory,Hyderabad,Prod
+45,ops-045,File sync,Pune,Prod
+46,ops-046,Edge gateway,Mumbai,Prod
+47,ops-047,Compute,Mumbai,Prod
+48,ops-048,Service portal,Mumbai,Prod
+49,ops-049,Directory,Pune,Prod
+50,ops-050,File sync,Pune,Prod
+51,ops-051,Edge gateway,Bengaluru,Staging
+52,ops-052,Compute,Hyderabad,Prod
+53,ops-053,Service portal,Bengaluru,Prod
+54,ops-054,Directory,Bengaluru,Prod
+55,ops-055,File sync,Bengaluru,Prod
+56,ops-056,Edge gateway,Bengaluru,Staging
+57,ops-057,Compute,Bengaluru,Staging
+58,ops-058,Service portal,Bengaluru,Staging
+59,ops-059,Directory,Hyderabad,Prod
+60,ops-060,File sync,Mumbai,Prod
+61,ops-061,Edge gateway,Pune,Prod
+62,ops-062,Compute,Mumbai,Prod
+63,ops-063,Service portal,Mumbai,Prod
+64,ops-064,Directory,Pune,Prod
+65,ops-065,File sync,Hyderabad,Staging
+66,ops-066,Edge gateway,Bengaluru,Prod
+67,ops-067,Compute,Pune,Prod
+68,ops-068,Service portal,Hyderabad,Prod
+69,ops-069,Directory,Bengaluru,Prod
+70,ops-070,File sync,Bengaluru,Prod
+71,ops-071,Edge gateway,Bengaluru,Prod
+72,ops-072,Compute,Hyderabad,Prod
+73,ops-073,Service portal,Bengaluru,Staging
+74,ops-074,Directory,Hyderabad,Prod
+75,ops-075,File sync,Hyderabad,Prod
+76,ops-076,Edge gateway,Pune,Prod
+77,ops-077,Compute,Bengaluru,Prod
+78,ops-078,Service portal,Mumbai,Prod
+79,ops-079,Directory,Bengaluru,Prod
+80,ops-080,File sync,Hyderabad,Staging
+81,ops-081,Edge gateway,Bengaluru,Prod
+82,ops-082,Compute,Bengaluru,Staging
+83,ops-083,Service portal,Pune,Prod
+84,ops-084,Directory,Pune,Prod
+85,ops-085,File sync,Pune,Prod
+86,ops-086,Edge gateway,Mumbai,Staging
+87,ops-087,Compute,Mumbai,Staging
+88,ops-088,Service portal,Pune,Prod
+89,ops-089,Directory,Bengaluru,Staging
+90,ops-090,File sync,Bengaluru,Prod
+91,ops-091,Edge gateway,Bengaluru,Prod
+92,ops-092,Compute,Mumbai,Prod
+93,ops-093,Service portal,Mumbai,Prod
+94,ops-094,Directory,Mumbai,Prod
+95,ops-095,File sync,Mumbai,Prod
+96,ops-096,Edge gateway,Mumbai,Prod
+97,ops-097,Compute,Mumbai,Prod
+98,ops-098,Service portal,Pune,Staging
+99,ops-099,Directory,Hyderabad,Prod
+100,ops-100,File sync,Bengaluru,Staging
+101,ops-101,Edge gateway,Hyderabad,Staging
+102,ops-102,Compute,Bengaluru,Prod
+103,ops-103,Service portal,Bengaluru,Prod
+104,ops-104,Directory,Bengaluru,Staging
+105,ops-105,File sync,Mumbai,Prod
+106,ops-106,Edge gateway,Mumbai,Prod
+107,ops-107,Compute,Mumbai,Prod
+108,ops-108,Service portal,Hyderabad,Prod
+109,ops-109,Directory,Pune,Prod
+110,ops-110,File sync,Bengaluru,Prod
+111,ops-111,Edge gateway,Hyderabad,Prod
+112,ops-112,Compute,Pune,Prod
+113,ops-113,Service portal,Bengaluru,Prod
+114,ops-114,Directory,Hyderabad,Prod
+115,ops-115,File sync,Mumbai,Prod
+116,ops-116,Edge gateway,Pune,Prod
+117,ops-117,Compute,Mumbai,Prod
+118,ops-118,Service portal,Pune,Staging
+119,ops-119,Directory,Mumbai,Prod
+120,ops-120,File sync,Pune,Staging
+121,ops-121,Edge gateway,Mumbai,Staging
+122,ops-122,Compute,Bengaluru,Prod
+123,ops-123,Service portal,Pune,Prod
+124,ops-124,Directory,Bengaluru,Staging
+125,ops-125,File sync,Hyderabad,Prod
+126,ops-126,Edge gateway,Mumbai,Prod
+127,ops-127,Compute,Bengaluru,Prod
+128,ops-128,Service portal,Hyderabad,Staging
+129,ops-129,Directory,Bengaluru,Prod
+130,ops-130,File sync,Pune,Prod
+131,ops-131,Edge gateway,Pune,Prod
+132,ops-132,Compute,Pune,Prod
+133,ops-133,Service portal,Pune,Prod
+134,ops-134,Directory,Bengaluru,Staging
+135,ops-135,File sync,Bengaluru,Prod
+136,ops-136,Edge gateway,Pune,Staging
+137,ops-137,Compute,Pune,Prod
+138,ops-138,Service portal,Hyderabad,Prod
+139,ops-139,Directory,Pune,Prod
+140,ops-140,File sync,Hyderabad,Prod
+141,ops-141,Edge gateway,Bengaluru,Prod
+142,ops-142,Compute,Hyderabad,Prod
+143,ops-143,Service portal,Pune,Staging
+144,ops-144,Directory,Hyderabad,Prod
+145,ops-145,File sync,Pune,Staging
+146,ops-146,Edge gateway,Mumbai,Prod
+147,ops-147,Compute,Mumbai,Staging
+148,ops-148,Service portal,Mumbai,Prod
+149,ops-149,Directory,Bengaluru,Prod
+150,ops-150,File sync,Mumbai,Prod

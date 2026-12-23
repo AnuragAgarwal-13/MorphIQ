@@ -69,6 +69,7 @@ def score_components(
             "type": component["type"],
             "data_source": component["data_source"],
             "size": component["size"],
+            "preference_weight": preference_score,
             "score": round(final_score, 2)
         })
 
@@ -78,19 +79,3 @@ def score_components(
     )
 
     return ranked_components
-
-
-if __name__ == "__main__":
-
-    results = score_components(
-        intent="PAYMENT_FAILURE",
-        device_type="desktop",
-        urgency="normal"
-    )
-
-    for component in results:
-        print(
-            component["title"],
-            "=>",
-            component["score"]
-        )

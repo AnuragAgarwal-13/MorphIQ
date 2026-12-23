@@ -1,0 +1,178 @@
+{
+  "test_size": 48,
+  "test_accuracy": 0.9791666666666666,
+  "test_macro_f1": 0.979020979020979,
+  "classification_report": {
+    "ASSET_MANAGEMENT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "GENERAL_OVERVIEW": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "INCIDENT_ANALYSIS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "INFRASTRUCTURE_MONITORING": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "REPORT_GENERATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "SECURITY_ANALYSIS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "SLA_ANALYSIS": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "TICKET_ANALYSIS": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "accuracy": 0.9791666666666666,
+    "macro avg": {
+      "precision": 0.9821428571428572,
+      "recall": 0.9791666666666667,
+      "f1-score": 0.979020979020979,
+      "support": 48.0
+    },
+    "weighted avg": {
+      "precision": 0.9821428571428571,
+      "recall": 0.9791666666666666,
+      "f1-score": 0.9790209790209791,
+      "support": 48.0
+    }
+  },
+  "auto_routed": 47,
+  "correct_auto_routed": 46,
+  "unsupported": 10,
+  "unsupported_clarified": 10,
+  "confusion_matrix": [
+    [
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ],
+  "model_version": "it_v3",
+  "selected_model": "Word and character TF-IDF logistic regression",
+  "sklearn": "1.8.0",
+  "training_size": 232,
+  "training_by_intent": {
+    "GENERAL_OVERVIEW": 27,
+    "INCIDENT_ANALYSIS": 31,
+    "INFRASTRUCTURE_MONITORING": 31,
+    "TICKET_ANALYSIS": 28,
+    "SECURITY_ANALYSIS": 28,
+    "SLA_ANALYSIS": 27,
+    "ASSET_MANAGEMENT": 27,
+    "REPORT_GENERATION": 33
+  },
+  "labels": [
+    "ASSET_MANAGEMENT",
+    "GENERAL_OVERVIEW",
+    "INCIDENT_ANALYSIS",
+    "INFRASTRUCTURE_MONITORING",
+    "REPORT_GENERATION",
+    "SECURITY_ANALYSIS",
+    "SLA_ANALYSIS",
+    "TICKET_ANALYSIS"
+  ]
+}

@@ -1,0 +1,408 @@
+[
+  {
+    "text": "how is the whole it estate doing",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.7151,
+    "clarify": false
+  },
+  {
+    "text": "bring up my central dashboard",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.7206,
+    "clarify": false
+  },
+  {
+    "text": "summarize system health at a glance",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.9506,
+    "clarify": false
+  },
+  {
+    "text": "give an overview of operations this morning",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.9611,
+    "clarify": false
+  },
+  {
+    "text": "show the big picture across all services",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.6648,
+    "clarify": false
+  },
+  {
+    "text": "overall platform metrics",
+    "actual": "GENERAL_OVERVIEW",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.8636,
+    "clarify": false
+  },
+  {
+    "text": "what triggered the latest outage",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.8954,
+    "clarify": false
+  },
+  {
+    "text": "which incidents are awaiting a fix",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.9445,
+    "clarify": false
+  },
+  {
+    "text": "are any critical incidents still active",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.8471,
+    "clarify": false
+  },
+  {
+    "text": "break down causes of service disruption",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.9728,
+    "clarify": false
+  },
+  {
+    "text": "how long did our outages last",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.8315,
+    "clarify": false
+  },
+  {
+    "text": "production is unavailable again",
+    "actual": "INCIDENT_ANALYSIS",
+    "prediction": "INCIDENT_ANALYSIS",
+    "confidence": 0.6975,
+    "clarify": false
+  },
+  {
+    "text": "how much ram are our machines using",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.9608,
+    "clarify": false
+  },
+  {
+    "text": "compare cpu between hosts",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.822,
+    "clarify": false
+  },
+  {
+    "text": "list servers with poor latency",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.9101,
+    "clarify": false
+  },
+  {
+    "text": "which machines are running out of disk",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.7341,
+    "clarify": false
+  },
+  {
+    "text": "how many online servers do we have",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.8081,
+    "clarify": false
+  },
+  {
+    "text": "plot server availability for the last week",
+    "actual": "INFRASTRUCTURE_MONITORING",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.8647,
+    "clarify": false
+  },
+  {
+    "text": "who handles unresolved requests",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.7367,
+    "clarify": false
+  },
+  {
+    "text": "list tickets waiting on an engineer",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.9245,
+    "clarify": false
+  },
+  {
+    "text": "summarize the help desk queues",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.712,
+    "clarify": false
+  },
+  {
+    "text": "show me yesterday's ticket volume",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.9416,
+    "clarify": false
+  },
+  {
+    "text": "organize tickets by assigned group",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.8683,
+    "clarify": false
+  },
+  {
+    "text": "pending items at the service desk",
+    "actual": "TICKET_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.892,
+    "clarify": false
+  },
+  {
+    "text": "is anyone having suspicious authentication errors",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.8728,
+    "clarify": false
+  },
+  {
+    "text": "bring up recent policy violations",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.7991,
+    "clarify": false
+  },
+  {
+    "text": "show risky access attempts",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.9324,
+    "clarify": false
+  },
+  {
+    "text": "which login events failed",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.9372,
+    "clarify": false
+  },
+  {
+    "text": "are there new malware warnings",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.584,
+    "clarify": false
+  },
+  {
+    "text": "summarize security risks",
+    "actual": "SECURITY_ANALYSIS",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.8601,
+    "clarify": false
+  },
+  {
+    "text": "did our team reach its sla",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "SLA_ANALYSIS",
+    "confidence": 0.9397,
+    "clarify": false
+  },
+  {
+    "text": "count cases that went over the deadline",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "SLA_ANALYSIS",
+    "confidence": 0.4517,
+    "clarify": true
+  },
+  {
+    "text": "review compliance for resolved tickets",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "TICKET_ANALYSIS",
+    "confidence": 0.5254,
+    "clarify": false
+  },
+  {
+    "text": "how many breached their service level agreement",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "SLA_ANALYSIS",
+    "confidence": 0.8922,
+    "clarify": false
+  },
+  {
+    "text": "which sla goals need attention",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "SLA_ANALYSIS",
+    "confidence": 0.5926,
+    "clarify": false
+  },
+  {
+    "text": "compare teams on missed targets",
+    "actual": "SLA_ANALYSIS",
+    "prediction": "SLA_ANALYSIS",
+    "confidence": 0.9619,
+    "clarify": false
+  },
+  {
+    "text": "list devices outside warranty",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.9452,
+    "clarify": false
+  },
+  {
+    "text": "show laptops with expiring cover",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.9046,
+    "clarify": false
+  },
+  {
+    "text": "inventory count per office",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.5076,
+    "clarify": false
+  },
+  {
+    "text": "which assets belong to the cloud team",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.6329,
+    "clarify": false
+  },
+  {
+    "text": "find software that needs renewal",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.7933,
+    "clarify": false
+  },
+  {
+    "text": "group equipment by owner",
+    "actual": "ASSET_MANAGEMENT",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.6383,
+    "clarify": false
+  },
+  {
+    "text": "send my report to a spreadsheet",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.8593,
+    "clarify": false
+  },
+  {
+    "text": "create a downloadable csv",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.951,
+    "clarify": false
+  },
+  {
+    "text": "export this month's tickets",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.7855,
+    "clarify": false
+  },
+  {
+    "text": "i need a detailed report of operations",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.6296,
+    "clarify": false
+  },
+  {
+    "text": "download service data as csv",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.9494,
+    "clarify": false
+  },
+  {
+    "text": "get me the incident report for last week",
+    "actual": "REPORT_GENERATION",
+    "prediction": "REPORT_GENERATION",
+    "confidence": 0.6352,
+    "clarify": false
+  },
+  {
+    "text": "hello",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.18,
+    "clarify": true
+  },
+  {
+    "text": "what is the weather",
+    "actual": "UNSUPPORTED",
+    "prediction": "SECURITY_ANALYSIS",
+    "confidence": 0.164,
+    "clarify": true
+  },
+  {
+    "text": "order lunch",
+    "actual": "UNSUPPORTED",
+    "prediction": "ASSET_MANAGEMENT",
+    "confidence": 0.1795,
+    "clarify": true
+  },
+  {
+    "text": "tell me a joke",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.196,
+    "clarify": true
+  },
+  {
+    "text": "help me",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.165,
+    "clarify": true
+  },
+  {
+    "text": "do something",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.2446,
+    "clarify": true
+  },
+  {
+    "text": "book a flight",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.2032,
+    "clarify": true
+  },
+  {
+    "text": "calculate a mortgage",
+    "actual": "UNSUPPORTED",
+    "prediction": "INFRASTRUCTURE_MONITORING",
+    "confidence": 0.2112,
+    "clarify": true
+  },
+  {
+    "text": "xyzabc",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.165,
+    "clarify": true
+  },
+  {
+    "text": "i am confused",
+    "actual": "UNSUPPORTED",
+    "prediction": "GENERAL_OVERVIEW",
+    "confidence": 0.1782,
+    "clarify": true
+  }
+]

@@ -1,8 +1,13 @@
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class WorkspaceRequest(BaseModel):
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid",
+        json_schema_extra={"examples": [{"text": "Show IT operations overview", "device_type": "desktop", "urgency": "normal"}]},
+    )
 
     text: str = Field(
         min_length=3,
@@ -22,9 +27,11 @@ class WorkspaceRequest(BaseModel):
 
     confirmed_intent: Literal[
         "GENERAL_OVERVIEW",
-        "PAYMENT_FAILURE",
-        "REVENUE_ANALYSIS",
-        "RISK_ANALYSIS",
-        "CUSTOMER_ANALYSIS",
+        "INCIDENT_ANALYSIS",
+        "INFRASTRUCTURE_MONITORING",
+        "TICKET_ANALYSIS",
+        "SECURITY_ANALYSIS",
+        "SLA_ANALYSIS",
+        "ASSET_MANAGEMENT",
         "REPORT_GENERATION"
     ] | None = None
